@@ -14,6 +14,7 @@ public class DisasterAlert {
     @JoinColumn(name = "location_id", nullable = false)
     private Location location;
 
+    @com.fasterxml.jackson.annotation.JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_user_id")
     private User createdBy;
@@ -39,6 +40,7 @@ public class DisasterAlert {
     @Column(nullable = false)
     private boolean acknowledged = false;
 
+    @com.fasterxml.jackson.annotation.JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "acknowledged_by_user_id")
     private User acknowledgedBy;

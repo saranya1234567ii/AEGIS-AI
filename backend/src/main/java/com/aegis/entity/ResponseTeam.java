@@ -20,6 +20,7 @@ public class ResponseTeam {
     @JoinColumn(name = "location_id")
     private Location location;
 
+    @com.fasterxml.jackson.annotation.JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "leader_user_id")
     private User leader;

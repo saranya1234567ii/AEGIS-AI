@@ -18,6 +18,7 @@ public class IncidentAssignment {
     @JoinColumn(name = "response_team_id", nullable = false)
     private ResponseTeam responseTeam;
 
+    @com.fasterxml.jackson.annotation.JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assigned_by_user_id")
     private User assignedBy;

@@ -14,6 +14,7 @@ public class EmergencyIncident {
     @JoinColumn(name = "location_id", nullable = false)
     private Location location;
 
+    @com.fasterxml.jackson.annotation.JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reported_by_user_id")
     private User reportedBy;
