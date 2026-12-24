@@ -27,7 +27,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#110b22] text-slate-900 dark:text-[#faf8ff] flex flex-col relative">
-      <CommandBackdrop />
+      <CommandBackdrop intense />
       {/* Header */}
       <header className="glass-header sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">

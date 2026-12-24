@@ -76,14 +76,14 @@ export default function Layout() {
       <CommandBackdrop />
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[999] lg:hidden"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[1090] lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-[1000] surface-panel border-r border-slate-200 dark:border-[#362761] flex flex-col transition-all duration-200 ${
+        className={`fixed lg:static inset-y-0 left-0 z-[1100] surface-panel border-r border-slate-200 dark:border-[#362761] flex flex-col transition-all duration-200 ${
           collapsed ? 'lg:w-[72px]' : 'w-64'
         } ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
