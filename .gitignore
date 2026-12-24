@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+*.env.local
+.local-mysql/
+.mysql-data/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Java / Spring Boot
+backend/target/
+*.jar
+*.war
+*.class
+
+# Python / AI Service
+ai-service/.venv/
+ai-service/__pycache__/
+ai-service/**/__pycache__/
+*.pyc
+*.pyo
+
+# Logs & OS
+*.log
+logs/
+.DS_Store
+Thumbs.db

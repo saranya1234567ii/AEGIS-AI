@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-navy-900/70 backdrop-blur-xl border border-slate-800/80 shadow-xl;
+  }
+  .glass-card {
+    @apply bg-navy-800/60 backdrop-blur-md border border-slate-700/60 hover:border-blue-500/40 transition-all duration-200;
+  }
+}
+
+.leaflet-container {
+  background: #060b19 !important;
+  font-family: 'Inter', system-ui, sans-serif;
+}

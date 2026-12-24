@@ -1,0 +1,117 @@
+{
+  "FLOOD": {
+    "model_file": "flood_model.joblib",
+    "algorithm": "RandomForestClassifier + StandardScaler",
+    "version": "1.0.0",
+    "features": [
+      "rainfall_mm",
+      "river_water_level_m",
+      "soil_moisture_pct",
+      "temperature_c",
+      "humidity_pct",
+      "historical_flood_count"
+    ],
+    "train_samples": 2000,
+    "test_samples": 500,
+    "test_accuracy": 0.814,
+    "test_macro_f1": 0.6461,
+    "calibration_reference": "IMD Rainfall & CWC River Flood Stage Thresholds"
+  },
+  "CYCLONE": {
+    "model_file": "cyclone_model.joblib",
+    "algorithm": "RandomForestClassifier + StandardScaler",
+    "version": "1.0.0",
+    "features": [
+      "wind_speed_kmh",
+      "atmospheric_pressure_hpa",
+      "rainfall_mm",
+      "humidity_pct",
+      "historical_cyclone_count"
+    ],
+    "train_samples": 2000,
+    "test_samples": 500,
+    "test_accuracy": 0.854,
+    "test_macro_f1": 0.8269,
+    "calibration_reference": "IMD Cyclonic Disturbance Wind & Central Pressure Scale"
+  },
+  "LANDSLIDE": {
+    "model_file": "landslide_model.joblib",
+    "algorithm": "RandomForestClassifier + StandardScaler",
+    "version": "1.0.0",
+    "features": [
+      "rainfall_intensity_mm_hr",
+      "soil_moisture_pct",
+      "terrain_slope_deg",
+      "geological_instability_index"
+    ],
+    "train_samples": 2000,
+    "test_samples": 500,
+    "test_accuracy": 0.884,
+    "test_macro_f1": 0.8315,
+    "calibration_reference": "GSI / NDMA Landslide Susceptibility & Rainfall Intensity Thresholds"
+  },
+  "HEATWAVE": {
+    "model_file": "heatwave_model.joblib",
+    "algorithm": "RandomForestClassifier + StandardScaler",
+    "version": "1.0.0",
+    "features": [
+      "temperature_c",
+      "humidity_pct",
+      "historical_avg_temp_c",
+      "wind_speed_kmh"
+    ],
+    "train_samples": 2000,
+    "test_samples": 500,
+    "test_accuracy": 0.876,
+    "test_macro_f1": 0.8464,
+    "calibration_reference": "IMD Heatwave Temperature & Departure Criteria"
+  },
+  "DROUGHT": {
+    "model_file": "drought_model.joblib",
+    "algorithm": "RandomForestClassifier + StandardScaler",
+    "version": "1.0.0",
+    "features": [
+      "rainfall_deficit_pct",
+      "temperature_c",
+      "soil_moisture_pct",
+      "historical_rainfall_mm"
+    ],
+    "train_samples": 2000,
+    "test_samples": 500,
+    "test_accuracy": 0.888,
+    "test_macro_f1": 0.7864,
+    "calibration_reference": "IMD Standardized Precipitation Deficit & Soil Moisture Index"
+  },
+  "WILDFIRE": {
+    "model_file": "wildfire_model.joblib",
+    "algorithm": "RandomForestClassifier + StandardScaler",
+    "version": "1.0.0",
+    "features": [
+      "temperature_c",
+      "humidity_pct",
+      "wind_speed_kmh",
+      "vegetation_dryness_index"
+    ],
+    "train_samples": 2000,
+    "test_samples": 500,
+    "test_accuracy": 0.866,
+    "test_macro_f1": 0.6734,
+    "calibration_reference": "Fire Weather Index (FWI) Temperature-Humidity-Wind-Fuel Calibration"
+  },
+  "EXTREME_RAINFALL": {
+    "model_file": "extreme_rainfall_model.joblib",
+    "algorithm": "RandomForestClassifier + StandardScaler",
+    "version": "1.0.0",
+    "features": [
+      "rainfall_mm",
+      "humidity_pct",
+      "atmospheric_pressure_hpa",
+      "wind_speed_kmh"
+    ],
+    "train_samples": 2000,
+    "test_samples": 500,
+    "test_accuracy": 0.844,
+    "test_macro_f1": 0.8177,
+    "calibration_reference": "IMD 24-Hour Heavy / Very Heavy / Extremely Heavy Rainfall Criteria"
+  }
+}
