@@ -8,6 +8,8 @@ import {
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import api from '../api/client'
+import CommandBackdrop from './CommandBackdrop'
+import AegisAssistant from './AegisAssistant'
 
 export default function Layout() {
   const { user, logout } = useAuth()
@@ -70,7 +72,8 @@ export default function Layout() {
   const isHealthy = health?.status === 'UP' && health?.database === 'UP'
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#110b22] text-slate-900 dark:text-[#faf8ff] flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#110b22] text-slate-900 dark:text-[#faf8ff] flex relative">
+      <CommandBackdrop />
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[999] lg:hidden"
@@ -260,10 +263,11 @@ export default function Layout() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6 overflow-y-auto">
+        <main className="flex-1 p-4 lg:p-6 overflow-y-auto relative z-10">
           <Outlet />
         </main>
       </div>
+      <AegisAssistant />
     </div>
   )
 }

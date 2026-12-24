@@ -26,8 +26,8 @@ public class RestClientConfig {
     @Bean
     public RestClient externalRestClient() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(6000);
-        factory.setReadTimeout(8000);
+        factory.setConnectTimeout(8000);
+        factory.setReadTimeout(20000);
         return RestClient.builder()
                 .requestFactory(factory)
                 .build();

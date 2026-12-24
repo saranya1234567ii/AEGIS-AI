@@ -7,6 +7,8 @@ import {
 } from 'lucide-react'
 import api from '../api/client'
 import { useTheme } from '../context/ThemeContext'
+import CommandBackdrop from '../components/CommandBackdrop'
+import AegisAssistant from '../components/AegisAssistant'
 
 const CATEGORIES = [
   'Flood', 'Cyclone', 'Earthquake Hazard', 'Landslide',
@@ -24,7 +26,8 @@ export default function LandingPage() {
   const isConnected = health?.status === 'UP' && health?.database === 'UP'
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#110b22] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#110b22] text-slate-900 dark:text-[#faf8ff] flex flex-col relative">
+      <CommandBackdrop />
       {/* Header */}
       <header className="glass-header sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -245,12 +248,13 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 dark:border-[#362761] py-8 px-4 sm:px-6">
+      <footer className="border-t border-slate-200 dark:border-[#362761] py-8 px-4 sm:px-6 relative z-10">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-[#b8aed2]">
           <span>© 2026 AEGIS AI — Intelligent Disaster Prediction & Emergency Response</span>
           <span>Powered by Spring Boot, FastAPI, Scikit-learn, Open-Meteo & USGS</span>
         </div>
       </footer>
+      <AegisAssistant />
     </div>
   )
 }

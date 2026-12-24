@@ -50,6 +50,9 @@ aegis:
     sms-account-sid: ${SMS_ACCOUNT_SID:}
     sms-auth-token: ${SMS_AUTH_TOKEN:}
     sms-from-number: ${SMS_FROM_NUMBER:}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-flash-lite-latest}
 
 management:
   endpoints:

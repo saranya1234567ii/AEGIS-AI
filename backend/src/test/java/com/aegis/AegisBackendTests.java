@@ -30,9 +30,24 @@ class AegisBackendTests {
 
     @Test
     void healthEndpointReturnsUp() throws Exception {
-        mockMvc.perform(get("/api/health"))
+        mockMvc.perform(get("/api/health")
+                        .header("Origin", "https://aegis-ai-rosy-eight.vercel.app"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
+    void assistantEndpointValidatesInputAndResponds() throws Exception {
+        mockMvc.perform(post("/api/assistant/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"message\":\"\"}"))
+                .andExpect(status().isBadRequest());
+
+        mockMvc.perform(post("/api/assistant/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"message\":\"What is flood risk?\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reply").exists());
     }
 
     @Test
