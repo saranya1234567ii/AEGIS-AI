@@ -13,8 +13,8 @@ const RISK_COLORS = {
 }
 
 const MAP_LAYERS = {
-  dark: { label: 'Dark Intelligence', url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png' },
-  light: { label: 'Light Clean', url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' },
+  dark: { label: 'Dark Intelligence', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
+  light: { label: 'Street Clean', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' },
   topo: { label: 'Topographic', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' },
 }
 

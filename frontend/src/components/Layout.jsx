@@ -73,14 +73,14 @@ export default function Layout() {
     <div className="min-h-screen bg-slate-50 dark:bg-[#050811] text-slate-900 dark:text-slate-100 flex">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden"
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[999] lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-40 surface-panel border-r border-slate-200 dark:border-slate-800/90 flex flex-col transition-all duration-200 ${
+        className={`fixed lg:static inset-y-0 left-0 z-[1000] surface-panel border-r border-slate-200 dark:border-slate-800/90 flex flex-col transition-all duration-200 ${
           collapsed ? 'lg:w-[72px]' : 'w-64'
         } ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
