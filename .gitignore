@@ -3,6 +3,14 @@
 *.env.local
 .local-mysql/
 .mysql-data/
+.local-db/
+*.mv.db
+*.trace.db
+
+# Local Tooling & IDE
+.maven/
+.vscode/
+.pytest_cache/
 
 # Node / Frontend
 frontend/node_modules/
