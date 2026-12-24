@@ -77,7 +77,7 @@ export default function DashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Command Center Overview</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">
             Live database telemetry • Monitored Stations: {summary?.totalMonitoredLocations ?? 0}
           </p>
         </div>
@@ -96,10 +96,10 @@ export default function DashboardPage() {
         {stats.map((s) => (
           <div key={s.label} className="surface-card rounded-xl p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{s.label}</p>
+              <p className="text-xs font-medium text-slate-500 dark:text-[#b8aed2]">{s.label}</p>
               <p className="text-3xl font-bold font-mono mt-1">{s.value}</p>
             </div>
-            <div className={`w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center ${s.accent}`}>
+            <div className={`w-10 h-10 rounded-lg bg-slate-100 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] flex items-center justify-center ${s.accent}`}>
               <s.icon className="w-5 h-5" />
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function DashboardPage() {
             <select
               value={selectedLocId}
               onChange={(e) => setSelectedLocId(e.target.value)}
-              className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs"
+              className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#3f2d70] text-xs"
             >
               {locations.map((l) => (
                 <option key={l.id} value={l.id}>{l.name}, {l.state}</option>
@@ -128,19 +128,19 @@ export default function DashboardPage() {
               <p className="text-xs text-amber-500">{weather.connectionError}</p>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
                   <span className="text-slate-500 flex items-center gap-1"><Thermometer className="w-3.5 h-3.5 text-orange-500" /> Temp</span>
                   <span className="text-lg font-bold font-mono mt-1 block">{weather.temperatureC} °C</span>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
                   <span className="text-slate-500 flex items-center gap-1"><Wind className="w-3.5 h-3.5 text-blue-500" /> Wind</span>
                   <span className="text-lg font-bold font-mono mt-1 block">{weather.windSpeedKmh} km/h</span>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
                   <span className="text-slate-500 flex items-center gap-1"><CloudRain className="w-3.5 h-3.5 text-cyan-500" /> Rainfall</span>
                   <span className="text-lg font-bold font-mono mt-1 block">{weather.rainfallMm} mm</span>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
                   <span className="text-slate-500 block">Condition</span>
                   <span className="text-xs font-semibold mt-2 block">{weather.weatherCondition}</span>
                 </div>
@@ -156,15 +156,15 @@ export default function DashboardPage() {
             <Cpu className="w-4 h-4 text-blue-500" /> System Health Panel
           </h2>
           <div className="space-y-2 text-xs">
-            <div className="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+            <div className="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
               <span className="text-slate-500">Spring Boot API</span>
               <span className="font-mono font-semibold text-emerald-500">{health?.status || 'UNKNOWN'}</span>
             </div>
-            <div className="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+            <div className="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
               <span className="text-slate-500">Aiven MySQL</span>
               <span className="font-mono font-semibold text-emerald-500">{health?.database || 'UNKNOWN'}</span>
             </div>
-            <div className="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+            <div className="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
               <span className="text-slate-500">Python AI Engine</span>
               <span className={`font-mono font-semibold ${health?.aiService?.status === 'UP' ? 'text-emerald-500' : 'text-amber-500'}`}>
                 {health?.aiService?.status || 'UNKNOWN'} ({health?.aiService?.model_count ?? 0})
@@ -189,8 +189,8 @@ export default function DashboardPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.25} />
                 <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
                 <YAxis stroke="#94a3b8" fontSize={11} allowDecimals={false} />
-                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
-                <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                <Tooltip contentStyle={{ backgroundColor: '#1c1336', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
+                <Bar dataKey="count" fill="#facc15" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -201,14 +201,14 @@ export default function DashboardPage() {
             <h2 className="text-sm font-semibold flex items-center gap-2">
               <AlertOctagon className="w-4 h-4 text-orange-500" /> Active Alerts
             </h2>
-            <Link to="/alerts" className="text-xs text-blue-600 dark:text-blue-400 hover:underline">View all</Link>
+            <Link to="/alerts" className="text-xs text-blue-600 dark:text-[#fde68a] hover:underline">View all</Link>
           </div>
           {alerts.length === 0 ? (
             <p className="text-xs text-slate-500 py-8 text-center">No active alerts.</p>
           ) : (
             <div className="space-y-2.5">
               {alerts.slice(0, 5).map((a) => (
-                <div key={a.id} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-1">
+                <div key={a.id} className="p-3 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold truncate">{a.title}</span>
                     <RiskBadge level={a.severity} />
@@ -225,7 +225,7 @@ export default function DashboardPage() {
       <div className="surface-panel rounded-xl p-5">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-semibold">Recent AI Risk Assessments</h2>
-          <Link to="/reports" className="text-xs text-blue-600 dark:text-blue-400 hover:underline">Export Reports</Link>
+          <Link to="/reports" className="text-xs text-blue-600 dark:text-[#fde68a] hover:underline">Export Reports</Link>
         </div>
         {predictions.length === 0 ? (
           <p className="text-xs text-slate-500 py-6 text-center">
@@ -234,7 +234,7 @@ export default function DashboardPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+              <thead className="text-slate-500 border-b border-slate-200 dark:border-[#362761]">
                 <tr>
                   <th className="py-2 pr-4">Location</th>
                   <th className="py-2 pr-4">Category</th>
@@ -244,7 +244,7 @@ export default function DashboardPage() {
                   <th className="py-2">Timestamp</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#362761]/70">
                 {predictions.map((p) => (
                   <tr key={p.id}>
                     <td className="py-2.5 pr-4 font-medium">{p.location?.name}</td>

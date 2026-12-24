@@ -34,8 +34,8 @@ export default function ProfilePage() {
         <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
           <User className="w-6 h-6 text-blue-500" /> User Profile & Preferences
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          Role: <span className="text-blue-600 dark:text-cyan-400 font-mono font-semibold">{profile.role}</span> • @{profile.username}
+        <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">
+          Role: <span className="text-blue-600 dark:text-[#facc15] font-mono font-semibold">{profile.role}</span> • @{profile.username}
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export default function ProfilePage() {
             <input
               value={profile.fullName}
               onChange={(e) => setProfile({ ...profile, fullName: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm"
             />
           </div>
           <div>
@@ -54,7 +54,7 @@ export default function ProfilePage() {
             <input
               value={profile.phone}
               onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm"
             />
           </div>
           <div>
@@ -62,7 +62,7 @@ export default function ProfilePage() {
             <input
               value={profile.state}
               onChange={(e) => setProfile({ ...profile, state: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm"
             />
           </div>
           <div>
@@ -70,12 +70,12 @@ export default function ProfilePage() {
             <input
               value={profile.city}
               onChange={(e) => setProfile({ ...profile, city: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm"
             />
           </div>
         </div>
 
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-2">
+        <div className="border-t border-slate-200 dark:border-[#362761] pt-4 space-y-2">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Notification Channels</h3>
           <label className="flex items-center gap-2 text-xs cursor-pointer">
             <input type="checkbox" checked={profile.notificationInApp} onChange={(e) => setProfile({ ...profile, notificationInApp: e.target.checked })} />

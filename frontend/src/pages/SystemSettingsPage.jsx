@@ -27,21 +27,21 @@ export default function SystemSettingsPage() {
         <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
           <Settings className="w-6 h-6 text-blue-500" /> System Configuration
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Manage operational thresholds, polling intervals, and fallback behavior</p>
+        <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">Manage operational thresholds, polling intervals, and fallback behavior</p>
       </div>
 
       <div className="surface-panel rounded-xl p-5 space-y-3">
         {settings.map((s) => (
-          <div key={s.id} className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div key={s.id} className="p-4 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] flex flex-wrap items-center justify-between gap-4">
             <div className="max-w-md">
-              <p className="text-xs font-mono font-semibold text-blue-600 dark:text-cyan-400">{s.settingKey}</p>
+              <p className="text-xs font-mono font-semibold text-blue-600 dark:text-[#facc15]">{s.settingKey}</p>
               <p className="text-xs text-slate-500 mt-0.5">{s.description}</p>
             </div>
             <div className="flex items-center gap-2">
               <input
                 value={s.settingValue}
                 onChange={(e) => setSettings((prev) => prev.map((x) => (x.id === s.id ? { ...x, settingValue: e.target.value } : x)))}
-                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono w-32"
+                className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#0e081c] border border-slate-300 dark:border-[#3f2d70] text-xs font-mono w-32"
               />
               <button
                 onClick={() => updateSetting(s.settingKey, s.settingValue)}

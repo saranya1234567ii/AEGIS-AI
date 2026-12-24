@@ -57,7 +57,7 @@ export default function LiveMonitoringPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Live Environmental Monitoring</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">
             Real-time Open-Meteo telemetry & 5-day forecasts across South India
           </p>
         </div>
@@ -87,7 +87,7 @@ export default function LiveMonitoringPage() {
                 className={`w-full text-left p-3 rounded-lg border transition flex items-center justify-between ${
                   selectedLoc?.id === loc.id
                     ? 'bg-blue-50 dark:bg-blue-500/15 border-blue-300 dark:border-blue-500/40'
-                    : 'bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 hover:border-blue-500/30'
+                    : 'bg-slate-50 dark:bg-[#170f2e] border-slate-200 dark:border-[#362761] hover:border-blue-500/30'
                 }`}
               >
                 <div>
@@ -107,7 +107,7 @@ export default function LiveMonitoringPage() {
             <div className="h-64 flex items-center justify-center text-sm text-slate-500">Select a station to view live telemetry.</div>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-[#362761] pb-4">
                 <div>
                   <h2 className="text-xl font-bold">{weather.locationName}</h2>
                   <p className="text-xs text-slate-500">
@@ -167,7 +167,7 @@ export default function LiveMonitoringPage() {
                         <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.2} />
                         <XAxis dataKey="date" stroke="#94a3b8" fontSize={11} />
                         <YAxis stroke="#94a3b8" fontSize={11} />
-                        <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
+                        <Tooltip contentStyle={{ backgroundColor: '#1c1336', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
                         <Area type="monotone" dataKey="maxTemp" stroke="#f97316" fill="#f97316" fillOpacity={0.15} name="Max Temp (°C)" />
                         <Area type="monotone" dataKey="rainMm" stroke="#06b6d4" fill="#06b6d4" fillOpacity={0.2} name="Rain (mm)" />
                       </AreaChart>

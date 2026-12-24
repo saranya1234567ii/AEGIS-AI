@@ -47,7 +47,7 @@ export default function AdminDashboardPage() {
         <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
           <Shield className="w-6 h-6 text-blue-500" /> Admin Command Console
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Manage user roles, account status, service health, and security audit logs</p>
+        <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">Manage user roles, account status, service health, and security audit logs</p>
       </div>
 
       {health && (
@@ -74,7 +74,7 @@ export default function AdminDashboardPage() {
           <Users className="w-4 h-4 text-cyan-500" /> User & Role Management
         </h2>
         <table className="w-full text-left text-xs">
-          <thead className="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+          <thead className="text-slate-500 border-b border-slate-200 dark:border-[#362761]">
             <tr>
               <th className="py-2 pr-4">Username</th>
               <th className="py-2 pr-4">Email</th>
@@ -83,7 +83,7 @@ export default function AdminDashboardPage() {
               <th className="py-2">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
+          <tbody className="divide-y divide-slate-200 dark:divide-[#362761]/70">
             {users.map((u) => (
               <tr key={u.id}>
                 <td className="py-2.5 pr-4 font-semibold">{u.username}</td>
@@ -92,7 +92,7 @@ export default function AdminDashboardPage() {
                   <select
                     value={u.role}
                     onChange={(e) => changeRole(u.id, e.target.value)}
-                    className="px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+                    className="px-2 py-1 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
                   >
                     {['ADMIN', 'DISASTER_MANAGER', 'RESPONDER', 'NORMAL_USER'].map((r) => (
                       <option key={r} value={r}>{r}</option>
@@ -123,7 +123,7 @@ export default function AdminDashboardPage() {
           <Activity className="w-4 h-4 text-orange-500" /> Recent Security Audit Logs
         </h2>
         <table className="w-full text-left text-xs">
-          <thead className="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+          <thead className="text-slate-500 border-b border-slate-200 dark:border-[#362761]">
             <tr>
               <th className="py-2 pr-4">Time</th>
               <th className="py-2 pr-4">User</th>
@@ -131,12 +131,12 @@ export default function AdminDashboardPage() {
               <th className="py-2">Details</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
+          <tbody className="divide-y divide-slate-200 dark:divide-[#362761]/70">
             {auditLogs.map((l) => (
               <tr key={l.id}>
                 <td className="py-2 pr-4 font-mono text-[11px] text-slate-500">{new Date(l.createdAt).toLocaleString()}</td>
                 <td className="py-2 pr-4 font-medium">{l.username}</td>
-                <td className="py-2 pr-4 text-blue-600 dark:text-cyan-400 font-mono">{l.action}</td>
+                <td className="py-2 pr-4 text-blue-600 dark:text-[#facc15] font-mono">{l.action}</td>
                 <td className="py-2 text-slate-500">{l.details}</td>
               </tr>
             ))}

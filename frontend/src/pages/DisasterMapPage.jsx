@@ -12,10 +12,35 @@ const RISK_COLORS = {
   CRITICAL: '#ef4444',
 }
 
+const CARTO_KEY = import.meta.env.VITE_CARTO_API_KEY
+
 const MAP_LAYERS = {
-  dark: { label: 'Dark Intelligence', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
-  light: { label: 'Street Clean', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' },
-  topo: { label: 'Topographic', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' },
+  dark: {
+    label: 'Dark Intelligence',
+    url: CARTO_KEY
+      ? `https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`
+      : 'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+  },
+  voyager: {
+    label: 'CARTO Voyager',
+    url: CARTO_KEY
+      ? `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_KEY}`
+      : 'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+  },
+  light: {
+    label: 'Light Clean',
+    url: CARTO_KEY
+      ? `https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`
+      : 'https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+  },
+  topo: {
+    label: 'Topographic',
+    url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap',
+  },
 }
 
 export default function DisasterMapPage() {
@@ -49,11 +74,11 @@ export default function DisasterMapPage() {
   })
 
   return (
-    <div className={fullscreen ? 'fixed inset-0 z-50 bg-slate-50 dark:bg-[#050811] p-4 flex flex-col gap-3' : 'space-y-4'}>
+    <div className={fullscreen ? 'fixed inset-0 z-50 bg-slate-50 dark:bg-[#110b22] p-4 flex flex-col gap-3' : 'space-y-4'}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Geospatial Disaster Intelligence Map</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-[#b8aed2]">
             Monitored stations & active regional alerts • Click any marker for live Open-Meteo telemetry
           </p>
         </div>
@@ -79,16 +104,16 @@ export default function DisasterMapPage() {
             ))}
           </select>
           <div className="flex items-center gap-1 surface-panel rounded-lg px-2 py-1 text-xs">
-            <Layers className="w-3.5 h-3.5 text-slate-400" />
+            <Layers className="w-3.5 h-3.5 text-amber-500 dark:text-[#facc15]" />
             <select value={layer} onChange={(e) => setLayer(e.target.value)} className="bg-transparent focus:outline-none text-xs">
               {Object.entries(MAP_LAYERS).map(([k, v]) => (
-                <option key={k} value={k} className="bg-slate-900 text-white">{v.label}</option>
+                <option key={k} value={k} className="bg-[#1c1336] text-white">{v.label}</option>
               ))}
             </select>
           </div>
           <button
             onClick={() => setFullscreen(!fullscreen)}
-            className="p-2 rounded-lg surface-panel hover:border-blue-500/40 text-xs flex items-center gap-1.5"
+            className="p-2 rounded-lg surface-panel hover:border-[#facc15]/50 text-xs flex items-center gap-1.5"
             title={fullscreen ? 'Exit full-screen' : 'Full-screen map'}
           >
             {fullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -97,18 +122,22 @@ export default function DisasterMapPage() {
       </div>
 
       <div className={`grid lg:grid-cols-4 gap-4 ${fullscreen ? 'flex-1 min-h-0' : ''}`}>
-        <div className={`lg:col-span-3 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 relative ${fullscreen ? 'h-full' : 'h-[560px]'}`}>
+        <div className={`lg:col-span-3 rounded-xl overflow-hidden border border-slate-200 dark:border-[#362761] relative ${fullscreen ? 'h-full' : 'h-[560px]'}`}>
           <MapContainer center={[12.5, 78.5]} zoom={6} className="h-full w-full">
-            <TileLayer attribution='&copy; OpenStreetMap contributors' url={MAP_LAYERS[layer].url} />
+            <TileLayer
+              key={layer}
+              attribution={MAP_LAYERS[layer].attribution}
+              url={MAP_LAYERS[layer].url}
+            />
             {filtered.map((loc) => (
               <CircleMarker
                 key={loc.id}
                 center={[loc.latitude, loc.longitude]}
                 radius={9}
                 pathOptions={{
-                  color: RISK_COLORS[loc.baselineRiskLevel] || '#3b82f6',
-                  fillColor: RISK_COLORS[loc.baselineRiskLevel] || '#3b82f6',
-                  fillOpacity: 0.7,
+                  color: RISK_COLORS[loc.baselineRiskLevel] || '#facc15',
+                  fillColor: RISK_COLORS[loc.baselineRiskLevel] || '#facc15',
+                  fillOpacity: 0.72,
                   weight: 2,
                 }}
                 eventHandlers={{ click: () => inspectLocation(loc) }}
@@ -146,7 +175,6 @@ export default function DisasterMapPage() {
             ))}
           </MapContainer>
 
-          {/* Legend Overlay */}
           <div className="absolute bottom-3 left-3 z-[400] surface-panel rounded-lg px-3 py-2 text-[11px] flex flex-wrap gap-3 shadow-lg">
             {Object.entries(RISK_COLORS).map(([lvl, col]) => (
               <span key={lvl} className="inline-flex items-center gap-1.5">
@@ -157,54 +185,53 @@ export default function DisasterMapPage() {
           </div>
         </div>
 
-        {/* Side Info Panel */}
         <div className="surface-panel rounded-xl p-4 space-y-4 overflow-y-auto">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">Station Detail Panel</h2>
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#b8aed2]">Station Detail Panel</h2>
           {selectedWeather ? (
             <div className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-base font-bold text-blue-600 dark:text-cyan-400">{selectedWeather.locationName}</p>
+                <p className="text-base font-bold text-amber-600 dark:text-[#facc15]">{selectedWeather.locationName}</p>
                 {selectedWeather.loc && <RiskBadge level={selectedWeather.loc.baselineRiskLevel} />}
               </div>
               {selectedWeather.connectionError ? (
                 <p className="text-amber-500">{selectedWeather.connectionError}</p>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <span className="text-slate-500 block">Temp</span>
+                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
+                    <span className="text-slate-500 dark:text-[#b8aed2] block">Temp</span>
                     <span className="font-mono font-bold">{selectedWeather.temperatureC} °C</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <span className="text-slate-500 block">Humidity</span>
+                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
+                    <span className="text-slate-500 dark:text-[#b8aed2] block">Humidity</span>
                     <span className="font-mono font-bold">{selectedWeather.humidityPct}%</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <span className="text-slate-500 block">Wind</span>
+                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
+                    <span className="text-slate-500 dark:text-[#b8aed2] block">Wind</span>
                     <span className="font-mono font-bold">{selectedWeather.windSpeedKmh} km/h</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <span className="text-slate-500 block">Rainfall</span>
+                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
+                    <span className="text-slate-500 dark:text-[#b8aed2] block">Rainfall</span>
                     <span className="font-mono font-bold">{selectedWeather.rainfallMm} mm</span>
                   </div>
                 </div>
               )}
             </div>
           ) : (
-            <p className="text-xs text-slate-500">Click any station marker on the map to inspect live Open-Meteo telemetry.</p>
+            <p className="text-xs text-slate-500 dark:text-[#b8aed2]">Click any station marker on the map to inspect live Open-Meteo telemetry.</p>
           )}
 
-          <div className="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Alerts ({alerts.length})</h3>
+          <div className="border-t border-slate-200 dark:border-[#362761] pt-3 space-y-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#b8aed2]">Active Alerts ({alerts.length})</h3>
             {alerts.length === 0 ? (
-              <p className="text-xs text-slate-500">No active alerts.</p>
+              <p className="text-xs text-slate-500 dark:text-[#b8aed2]">No active alerts.</p>
             ) : (
               alerts.slice(0, 5).map((a) => (
-                <div key={a.id} className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+                <div key={a.id} className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] text-xs space-y-1">
                   <div className="flex justify-between items-center gap-1">
                     <span className="font-semibold truncate">{a.location?.name}</span>
                     <RiskBadge level={a.severity} />
                   </div>
-                  <p className="text-[11px] text-slate-500 line-clamp-2">{a.title}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-[#b8aed2] line-clamp-2">{a.title}</p>
                 </div>
               ))
             )}

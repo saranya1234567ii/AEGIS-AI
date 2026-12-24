@@ -70,35 +70,35 @@ export default function Layout() {
   const isHealthy = health?.status === 'UP' && health?.database === 'UP'
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#050811] text-slate-900 dark:text-slate-100 flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#110b22] text-slate-900 dark:text-[#faf8ff] flex">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[999] lg:hidden"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[999] lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-[1000] surface-panel border-r border-slate-200 dark:border-slate-800/90 flex flex-col transition-all duration-200 ${
+        className={`fixed lg:static inset-y-0 left-0 z-[1000] surface-panel border-r border-slate-200 dark:border-[#362761] flex flex-col transition-all duration-200 ${
           collapsed ? 'lg:w-[72px]' : 'w-64'
         } ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
-        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-[#362761]">
           <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shrink-0 shadow-sm">
-              <Shield className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#facc15] to-[#eab308] flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(250,204,21,0.25)]">
+              <Shield className="w-5 h-5 text-[#140d26]" />
             </div>
             {!collapsed && (
               <div className="truncate">
                 <span className="font-bold tracking-tight text-slate-900 dark:text-white block leading-none">AEGIS AI</span>
-                <span className="text-[10px] text-blue-600 dark:text-cyan-400 font-semibold uppercase tracking-widest">Command</span>
+                <span className="text-[10px] text-amber-600 dark:text-[#facc15] font-semibold uppercase tracking-widest">Command</span>
               </div>
             )}
           </Link>
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-[#facc15] hover:bg-slate-100 dark:hover:bg-[#2a1d4d]"
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -118,8 +118,8 @@ export default function Layout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all ${
                   isActive
-                    ? 'bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 border border-transparent'
+                    ? 'bg-amber-50 text-amber-700 border border-amber-300 dark:bg-[#facc15]/15 dark:text-[#facc15] dark:border-[#facc15]/40 dark:shadow-[0_0_16px_rgba(250,204,21,0.12)]'
+                    : 'text-slate-600 dark:text-[#b8aed2] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#2a1d4d]/70 border border-transparent'
                 }`
               }
             >
@@ -129,13 +129,13 @@ export default function Layout() {
           ))}
         </nav>
 
-        <div className="p-3 border-t border-slate-200 dark:border-slate-800/90 text-xs">
+        <div className="p-3 border-t border-slate-200 dark:border-[#362761] text-xs">
           {user ? (
             <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between'} gap-2`}>
               {!collapsed && (
                 <div className="truncate">
-                  <p className="text-slate-900 dark:text-slate-200 font-semibold truncate">{user.fullName}</p>
-                  <p className="text-[11px] text-blue-600 dark:text-cyan-400 font-mono">{user.role}</p>
+                  <p className="text-slate-900 dark:text-white font-semibold truncate">{user.fullName}</p>
+                  <p className="text-[11px] text-amber-600 dark:text-[#fde68a] font-mono">{user.role}</p>
                 </div>
               )}
               <button
@@ -147,10 +147,7 @@ export default function Layout() {
               </button>
             </div>
           ) : (
-            <Link
-              to="/login"
-              className="block w-full text-center py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold"
-            >
+            <Link to="/login" className="block w-full text-center py-2 rounded-lg btn-gold">
               {collapsed ? 'In' : 'Sign In'}
             </Link>
           )}
@@ -163,18 +160,18 @@ export default function Layout() {
           <div className="flex items-center gap-3 flex-1 max-w-md">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+              className="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#231842] text-slate-600 dark:text-[#faf8ff]"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
             <form onSubmit={handleSearch} className="relative flex-1 hidden sm:block">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-400 dark:text-[#b8aed2] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search monitored region (e.g. Chennai, Wayanad)..."
-                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#8f84ad] focus:outline-none focus:border-[#facc15]"
               />
             </form>
           </div>
@@ -185,45 +182,45 @@ export default function Layout() {
               className={`hidden md:flex items-center gap-2 text-[11px] font-medium px-3 py-1.5 rounded-full border ${
                 isHealthy
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30'
-                  : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30'
+                  : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-[#fde68a] dark:border-[#facc15]/30'
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${isHealthy ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${isHealthy ? 'bg-emerald-500 animate-pulse' : 'bg-[#facc15]'}`} />
               <span>{isHealthy ? 'Systems Operational' : 'Connecting / Degraded'}</span>
             </div>
 
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
+              className="p-2 rounded-lg bg-slate-100 dark:bg-[#231842] hover:bg-slate-200 dark:hover:bg-[#2e2057] text-slate-600 dark:text-[#facc15] transition"
               aria-label="Toggle theme"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <button
               onClick={() => setNotifOpen(!notifOpen)}
-              className="relative p-2 rounded-lg bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
+              className="relative p-2 rounded-lg bg-slate-100 dark:bg-[#231842] hover:bg-slate-200 dark:hover:bg-[#2e2057] text-slate-600 dark:text-[#faf8ff] transition"
               aria-label="Notifications"
             >
               <Bell className="w-4 h-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#facc15] text-[10px] font-bold text-[#140d26] flex items-center justify-center">
                   {unreadCount}
                 </span>
               )}
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 top-12 w-80 surface-panel rounded-xl p-4 shadow-2xl z-50">
+              <div className="absolute right-0 top-12 w-80 surface-panel rounded-xl p-4 shadow-2xl z-[1000]">
                 <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Notifications</h4>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#b8aed2]">Notifications</h4>
                   <button onClick={() => setNotifOpen(false)} className="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-white">
                     Close
                   </button>
                 </div>
                 {notifications.length === 0 ? (
-                  <p className="text-xs text-slate-500 py-6 text-center">No notifications available.</p>
+                  <p className="text-xs text-slate-500 dark:text-[#b8aed2] py-6 text-center">No notifications available.</p>
                 ) : (
                   <div className="space-y-2 max-h-72 overflow-y-auto">
                     {notifications.slice(0, 8).map((n) => (
@@ -232,17 +229,17 @@ export default function Layout() {
                         onClick={() => markRead(n.id)}
                         className={`p-2.5 rounded-lg border text-xs cursor-pointer transition ${
                           n.read
-                            ? 'bg-slate-50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 text-slate-500'
-                            : 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-500/40 text-slate-900 dark:text-slate-100'
+                            ? 'bg-slate-50 dark:bg-[#140d26] border-slate-200 dark:border-[#362761] text-slate-500 dark:text-[#b8aed2]'
+                            : 'bg-amber-50 dark:bg-[#facc15]/10 border-amber-200 dark:border-[#facc15]/40 text-slate-900 dark:text-white'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold truncate">{n.title}</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">{n.channel}</span>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#2a1d4d] font-mono">{n.channel}</span>
                         </div>
                         <p className="mt-1 line-clamp-2 text-[11px] opacity-85">{n.message}</p>
                         {n.deliveryStatus !== 'SENT' && (
-                          <p className="mt-1 text-[10px] text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                          <p className="mt-1 text-[10px] text-amber-600 dark:text-[#fde68a] flex items-center gap-1">
                             <AlertTriangle className="w-3 h-3" /> {n.deliveryStatus}
                           </p>
                         )}
@@ -255,9 +252,9 @@ export default function Layout() {
 
             <Link
               to="/profile"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#231842] hover:bg-slate-200 dark:hover:bg-[#2e2057] text-xs font-medium"
             >
-              <User className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
+              <User className="w-3.5 h-3.5 text-amber-600 dark:text-[#facc15]" />
               <span className="hidden sm:inline">{user ? user.username : 'Guest'}</span>
             </Link>
           </div>

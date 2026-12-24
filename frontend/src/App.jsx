@@ -29,7 +29,7 @@ export default function App() {
         <ToastProvider>
           <AuthProvider>
             <BrowserRouter>
-              <Suspense fallback={<div className="min-h-screen bg-slate-50 dark:bg-[#050811] p-8"><PageLoader /></div>}>
+              <Suspense fallback={<div className="min-h-screen bg-slate-50 dark:bg-[#110b22] p-8"><PageLoader /></div>}>
                 <Routes>
                   <Route path="/" element={<LandingPage />} />
                   <Route path="/login" element={<LoginPage />} />

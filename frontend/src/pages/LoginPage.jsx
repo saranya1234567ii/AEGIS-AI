@@ -62,20 +62,20 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#050811] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#110b22] flex items-center justify-center p-4">
       <div className="w-full max-w-md surface-panel rounded-2xl p-8 space-y-6">
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white">
             <ArrowLeft className="w-3.5 h-3.5" /> Back
           </Link>
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#facc15] to-[#eab308] flex items-center justify-center">
             <Shield className="w-5 h-5 text-white" />
           </div>
         </div>
 
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Sign in to AEGIS AI</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Disaster Prediction & Emergency Response Command</p>
+          <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">Disaster Prediction & Emergency Response Command</p>
         </div>
 
         {error && (
@@ -95,7 +95,7 @@ export default function LoginPage() {
                 value={usernameOrEmail}
                 onChange={(e) => setUsernameOrEmail(e.target.value)}
                 placeholder="username or email"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
               />
             </div>
             <div>
@@ -106,23 +106,23 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-lg btn-gold disabled:opacity-50 font-semibold text-sm transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
               {loading ? 'Authenticating...' : 'Sign In'}
             </button>
 
-            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
+            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#b8aed2] pt-1">
               <button type="button" onClick={() => setForgotMode(true)} className="hover:text-blue-600 dark:hover:text-cyan-400">
                 Forgot password?
               </button>
-              <Link to="/register" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
+              <Link to="/register" className="text-blue-600 dark:text-[#fde68a] font-medium hover:underline">
                 Create an account
               </Link>
             </div>
@@ -137,7 +137,7 @@ export default function LoginPage() {
                   required
                   value={resetEmail}
                   onChange={(e) => setResetEmail(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"
+                  className="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm"
                   placeholder="user@aegis-ai.local"
                 />
                 <button type="submit" className="px-3 py-2 rounded-lg bg-blue-600 text-xs font-semibold text-white">
@@ -146,14 +146,14 @@ export default function LoginPage() {
               </div>
             </form>
 
-            <form onSubmit={handleConfirmReset} className="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-3">
+            <form onSubmit={handleConfirmReset} className="space-y-3 border-t border-slate-200 dark:border-[#362761] pt-3">
               <input
                 type="text"
                 required
                 value={resetToken}
                 onChange={(e) => setResetToken(e.target.value)}
                 placeholder="Reset Token"
-                className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm"
               />
               <input
                 type="password"
@@ -161,7 +161,7 @@ export default function LoginPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="New Password (min 6 chars)"
-                className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm"
               />
               <button type="submit" className="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white">
                 Confirm Password Reset

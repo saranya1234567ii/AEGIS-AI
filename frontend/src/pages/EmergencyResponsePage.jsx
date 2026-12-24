@@ -76,7 +76,7 @@ export default function EmergencyResponsePage() {
         <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
           <ShieldAlert className="w-6 h-6 text-orange-500" /> Emergency Response Center
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">
           Official public helplines, response unit dispatch, evacuation guidance, and incident tracking
         </p>
       </div>
@@ -88,7 +88,7 @@ export default function EmergencyResponsePage() {
           </h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {contacts.map((c) => (
-              <div key={c.id} className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div key={c.id} className="p-3.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold">{c.organizationName}</p>
                   <p className="text-[11px] text-slate-500">{c.category} • {c.address}</p>
@@ -131,7 +131,7 @@ export default function EmergencyResponsePage() {
           <select
             value={form.locationId}
             onChange={(e) => setForm({ ...form, locationId: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           >
             {locations.map((l) => <option key={l.id} value={l.id}>{l.name}, {l.state}</option>)}
           </select>
@@ -140,20 +140,20 @@ export default function EmergencyResponsePage() {
             placeholder="Incident Title"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           />
           <div className="grid grid-cols-2 gap-2">
             <select
               value={form.disasterCategory}
               onChange={(e) => setForm({ ...form, disasterCategory: e.target.value })}
-              className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+              className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
             >
               {['FLOOD', 'CYCLONE', 'LANDSLIDE', 'HEATWAVE', 'WILDFIRE', 'EARTHQUAKE'].map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
             <select
               value={form.severity}
               onChange={(e) => setForm({ ...form, severity: e.target.value })}
-              className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+              className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
             >
               {['LOW', 'MODERATE', 'HIGH', 'CRITICAL'].map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -164,7 +164,7 @@ export default function EmergencyResponsePage() {
             placeholder="Incident details, landmarks, immediate needs..."
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           />
           <button type="submit" className="w-full py-2.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-xs font-semibold text-white">
             Submit Incident Report
@@ -183,7 +183,7 @@ export default function EmergencyResponsePage() {
           ) : (
             <div className="space-y-3">
               {incidents.map((inc) => (
-                <div key={inc.id} className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div key={inc.id} className="p-4 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-semibold">{inc.title}</span>
                     <div className="flex items-center gap-2">
@@ -199,7 +199,7 @@ export default function EmergencyResponsePage() {
                       <select
                         defaultValue=""
                         onChange={(e) => assignTeam(inc.id, e.target.value)}
-                        className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px]"
+                        className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#261a47] border border-slate-300 dark:border-[#3f2d70] text-[11px]"
                       >
                         <option value="">Assign Response Team...</option>
                         {teams.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.status})</option>)}

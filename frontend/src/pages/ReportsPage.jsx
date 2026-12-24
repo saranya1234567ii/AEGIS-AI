@@ -37,7 +37,7 @@ export default function ReportsPage() {
           <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
             <FileText className="w-6 h-6 text-blue-500" /> Reports & Audit Export
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Export actual stored prediction records to PDF or CSV</p>
+          <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">Export actual stored prediction records to PDF or CSV</p>
         </div>
         <div className="flex gap-2.5">
           <button
@@ -59,7 +59,7 @@ export default function ReportsPage() {
 
       <div className="surface-panel rounded-xl p-5 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+          <thead className="text-slate-500 border-b border-slate-200 dark:border-[#362761]">
             <tr>
               <th className="py-2 pr-4">ID</th>
               <th className="py-2 pr-4">Location</th>
@@ -70,7 +70,7 @@ export default function ReportsPage() {
               <th className="py-2">Predicted At</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
+          <tbody className="divide-y divide-slate-200 dark:divide-[#362761]/70">
             {predictions.map((p) => (
               <tr key={p.id}>
                 <td className="py-2.5 pr-4 font-mono">#{p.id}</td>

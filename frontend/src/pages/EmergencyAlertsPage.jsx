@@ -74,7 +74,7 @@ export default function EmergencyAlertsPage() {
           <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
             <Siren className="w-6 h-6 text-red-500" /> Emergency Alert Center
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">
             Regional alerts distinguishing AI risk estimates, live observations, and official warnings
           </p>
         </div>
@@ -125,14 +125,14 @@ export default function EmergencyAlertsPage() {
           <select
             value={form.locationId}
             onChange={(e) => setForm({ ...form, locationId: e.target.value })}
-            className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           >
             {locations.map((l) => <option key={l.id} value={l.id}>{l.name}, {l.state}</option>)}
           </select>
           <select
             value={form.disasterCategory}
             onChange={(e) => setForm({ ...form, disasterCategory: e.target.value })}
-            className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           >
             {['FLOOD', 'CYCLONE', 'EARTHQUAKE', 'LANDSLIDE', 'DROUGHT', 'EXTREME_RAINFALL', 'HEATWAVE', 'WILDFIRE'].map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -141,7 +141,7 @@ export default function EmergencyAlertsPage() {
           <select
             value={form.severity}
             onChange={(e) => setForm({ ...form, severity: e.target.value })}
-            className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           >
             {['LOW', 'MODERATE', 'HIGH', 'VERY_HIGH', 'CRITICAL'].map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
@@ -150,12 +150,12 @@ export default function EmergencyAlertsPage() {
             placeholder="Alert Title"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="sm:col-span-2 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="sm:col-span-2 px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           />
           <select
             value={form.sourceType}
             onChange={(e) => setForm({ ...form, sourceType: e.target.value })}
-            className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           >
             <option value="AI_RISK_ESTIMATE">AI Risk Estimate</option>
             <option value="LIVE_OBSERVATION">Live Observation</option>
@@ -167,7 +167,7 @@ export default function EmergencyAlertsPage() {
             placeholder="Alert guidance and recommended actions..."
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
-            className="sm:col-span-2 lg:col-span-3 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs"
+            className="sm:col-span-2 lg:col-span-3 px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-xs"
           />
           <button type="submit" className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white w-fit">
             Publish Alert
@@ -188,8 +188,8 @@ export default function EmergencyAlertsPage() {
               <div className="space-y-1.5 max-w-2xl">
                 <div className="flex items-center gap-2 flex-wrap">
                   <RiskBadge level={a.severity} />
-                  <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium">{a.disasterCategory}</span>
-                  <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">{a.sourceType}</span>
+                  <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#261a47] font-medium">{a.disasterCategory}</span>
+                  <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#261a47] text-slate-500">{a.sourceType}</span>
                   <span className="text-xs text-slate-500">{a.location?.name}, {a.location?.state}</span>
                 </div>
                 <h3 className="text-base font-semibold">{a.title}</h3>
@@ -229,7 +229,7 @@ export default function EmergencyAlertsPage() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-md surface-panel h-full p-6 space-y-5 overflow-y-auto shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#362761] pb-4">
                 <h3 className="font-bold text-base">Alert Detail</h3>
                 <button onClick={() => setSelectedAlert(null)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
                   <X className="w-4 h-4" />
@@ -238,11 +238,11 @@ export default function EmergencyAlertsPage() {
               <div className="space-y-3 text-xs">
                 <div className="flex items-center gap-2">
                   <RiskBadge level={selectedAlert.severity} />
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">{selectedAlert.disasterCategory}</span>
+                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#261a47] font-mono">{selectedAlert.disasterCategory}</span>
                 </div>
                 <h4 className="text-lg font-bold">{selectedAlert.title}</h4>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{selectedAlert.message}</p>
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] space-y-1.5">
                   <p><span className="text-slate-500">Region:</span> {selectedAlert.location?.name}, {selectedAlert.location?.state}</p>
                   <p><span className="text-slate-500">Source Type:</span> {selectedAlert.sourceType}</p>
                   <p><span className="text-slate-500">Issued:</span> {new Date(selectedAlert.createdAt).toLocaleString()}</p>

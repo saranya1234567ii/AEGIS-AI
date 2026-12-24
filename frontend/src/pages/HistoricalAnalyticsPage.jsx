@@ -35,7 +35,7 @@ export default function HistoricalAnalyticsPage() {
           <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
             <BarChart3 className="w-6 h-6 text-blue-500" /> Historical Disaster Analytics
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">
             Documented historical events with cited public sources (EM-DAT / IMD / NDMA / GSI)
           </p>
         </div>
@@ -48,7 +48,7 @@ export default function HistoricalAnalyticsPage() {
             <option value="">All Categories</option>
             {['FLOOD', 'CYCLONE', 'LANDSLIDE', 'HEATWAVE'].map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
-          <Link to="/reports" className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold">
+          <Link to="/reports" className="px-3 py-1.5 rounded-lg btn-gold text-xs font-semibold">
             Export Reports
           </Link>
         </div>
@@ -63,8 +63,8 @@ export default function HistoricalAnalyticsPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.2} />
                 <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
                 <YAxis stroke="#94a3b8" fontSize={11} allowDecimals={false} />
-                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
-                <Bar dataKey="value" fill="#06b6d4" radius={[4, 4, 0, 0]} />
+                <Tooltip contentStyle={{ backgroundColor: '#1c1336', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
+                <Bar dataKey="value" fill="#facc15" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -78,7 +78,7 @@ export default function HistoricalAnalyticsPage() {
                 <Pie data={byCategory} dataKey="value" nameKey="name" outerRadius={88} label>
                   {byCategory.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                 </Pie>
-                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
+                <Tooltip contentStyle={{ backgroundColor: '#1c1336', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -87,7 +87,7 @@ export default function HistoricalAnalyticsPage() {
 
       <div className="surface-panel rounded-xl p-5 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+          <thead className="text-slate-500 border-b border-slate-200 dark:border-[#362761]">
             <tr>
               <th className="py-2 pr-4">Event</th>
               <th className="py-2 pr-4">Location</th>
@@ -97,7 +97,7 @@ export default function HistoricalAnalyticsPage() {
               <th className="py-2">Data Source</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
+          <tbody className="divide-y divide-slate-200 dark:divide-[#362761]/70">
             {filtered.map((r) => (
               <tr key={r.id}>
                 <td className="py-2.5 pr-4 font-semibold">{r.eventName}</td>

@@ -127,7 +127,7 @@ export default function DisasterPredictionPage() {
         <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
           <BrainCircuit className="w-6 h-6 text-blue-500" /> AI Disaster Risk Workspace
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-slate-500 dark:text-[#b8aed2] mt-1">
           Scikit-learn classification models & USGS seismic catalog • Outputs are AI risk estimates, not official government warnings.
         </p>
       </div>
@@ -141,7 +141,7 @@ export default function DisasterPredictionPage() {
             onClick={() => setCategory(c)}
             className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition border ${
               category === c
-                ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                ? 'btn-gold border-blue-600 shadow-sm'
                 : 'surface-panel text-slate-600 dark:text-slate-300 hover:border-blue-500/40'
             }`}
           >
@@ -158,7 +158,7 @@ export default function DisasterPredictionPage() {
             <select
               value={locationId}
               onChange={(e) => setLocationId(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm"
             >
               {locations.map((l) => (
                 <option key={l.id} value={l.id}>{l.name}, {l.state}</option>
@@ -169,14 +169,14 @@ export default function DisasterPredictionPage() {
           <div className="space-y-3">
             {CATEGORY_SCHEMAS[category].map((field) => (
               <div key={field.key}>
-                <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">{field.label}</label>
+                <label className="block text-xs text-slate-500 dark:text-[#b8aed2] mb-1">{field.label}</label>
                 <input
                   type="number"
                   step="any"
                   required
                   value={inputs[field.key] ?? ''}
                   onChange={(e) => setInputs({ ...inputs, [field.key]: parseFloat(e.target.value) })}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono"
+                  className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-300 dark:border-[#3f2d70] text-sm font-mono"
                 />
               </div>
             ))}
@@ -198,7 +198,7 @@ export default function DisasterPredictionPage() {
           <button
             type="submit"
             disabled={loading || !locationId}
-            className="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-lg btn-gold disabled:opacity-50 font-semibold text-sm transition flex items-center justify-center gap-2"
           >
             {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Analyzing Telemetry...</> : 'Execute Risk Assessment'}
           </button>
@@ -221,12 +221,12 @@ export default function DisasterPredictionPage() {
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-6 border-b border-slate-200 dark:border-slate-800 pb-6">
+              <div className="flex flex-wrap items-center justify-between gap-6 border-b border-slate-200 dark:border-[#362761] pb-6">
                 <div className="flex items-center gap-6">
                   <CircularRiskMeter score={result.riskScore} level={result.riskLevel} />
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-bold text-blue-600 dark:text-cyan-400 uppercase">{result.disasterCategory}</span>
+                      <span className="text-xs font-bold text-blue-600 dark:text-[#facc15] uppercase">{result.disasterCategory}</span>
                       <span className="text-xs text-slate-400">•</span>
                       <span className="text-xs font-medium">{result.location?.name}, {result.location?.state}</span>
                     </div>
@@ -243,17 +243,17 @@ export default function DisasterPredictionPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 text-xs min-w-[220px]">
-                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
                     <span className="text-slate-500 block">Model</span>
                     <span className="font-semibold truncate block">{result.modelName}</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
                     <span className="text-slate-500 block">Confidence</span>
                     <span className="font-semibold font-mono">
                       {result.confidenceScore != null ? `${(result.confidenceScore * 100).toFixed(1)}%` : 'Catalog / Index'}
                     </span>
                   </div>
-                  <div className="col-span-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div className="col-span-2 p-2.5 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761]">
                     <span className="text-slate-500 block">Timestamp</span>
                     <span className="font-mono">{new Date(result.predictedAt).toLocaleString()}</span>
                   </div>
@@ -270,7 +270,7 @@ export default function DisasterPredictionPage() {
                         <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.2} />
                         <XAxis type="number" domain={[0, 100]} stroke="#94a3b8" fontSize={11} />
                         <YAxis type="category" dataKey="name" stroke="#94a3b8" fontSize={11} width={140} />
-                        <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
+                        <Tooltip contentStyle={{ backgroundColor: '#1c1336', borderColor: '#334155', borderRadius: 8, color: '#fff', fontSize: 12 }} />
                         <Bar dataKey="impactScore" radius={[0, 4, 4, 0]}>
                           {factorChartData.map((entry, idx) => (
                             <Cell key={idx} fill={IMPACT_COLOR[entry.impact] || '#3b82f6'} />
@@ -287,9 +287,9 @@ export default function DisasterPredictionPage() {
                 <div className="space-y-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Input Factor Breakdown</h3>
                   {factors.map((f, i) => (
-                    <div key={i} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+                    <div key={i} className="p-3 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-xs font-semibold">{f.factor}: <span className="font-mono text-blue-600 dark:text-cyan-400">{f.value}</span></p>
+                        <p className="text-xs font-semibold">{f.factor}: <span className="font-mono text-blue-600 dark:text-[#facc15]">{f.value}</span></p>
                         <p className="text-[11px] text-slate-500 mt-0.5">{f.description}</p>
                       </div>
                       <RiskBadge level={f.impact} />
@@ -299,7 +299,7 @@ export default function DisasterPredictionPage() {
 
                 <div className="space-y-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Recommended Preventive Actions</h3>
-                  <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#140d26] border border-slate-200 dark:border-[#362761] space-y-2">
                     {parseJson(result.preventiveActionsJson).map((act, i) => (
                       <div key={i} className="text-xs flex items-start gap-2">
                         <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
